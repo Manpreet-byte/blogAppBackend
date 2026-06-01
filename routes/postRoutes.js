@@ -7,6 +7,7 @@ const {
   createPost,
   updatePost,
   deletePost,
+  toggleLikePost,
 } = require('../controllers/postController');
 
 const router = express.Router();
@@ -21,5 +22,6 @@ router.get('/', getPosts);
 router.post('/', protect, createPost);
 router.put('/:id', protect, updatePost);
 router.delete('/:id', protect, deletePost);
+router.patch('/:id/like', protect, toggleLikePost);
 
 module.exports = router;
